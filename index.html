@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hayvan Dostlarım — Sokak Hayvanları Dayanışma Ağı</title>
+  <meta name="description" content="Hayvan Dostlarım; Türkiye genelinde sokak hayvanları besleme noktalarını haritada gösteren, mama ve su takibi yapan, 153, 112 ve HAYDİ hatlarına hızlı erişim sunan gönüllü dayanışma platformudur." />
+  <meta name="keywords" content="Hayvan Dostlarım, sokak hayvanları, besleme noktası, mama bağışı, su kabı, Kocaeli hayvan dostları, 153 veteriner, HAYDİ" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Hayvan Dostlarım — Sokak Hayvanları Dayanışma Ağı" />
+  <meta property="og:description" content="Minik dostlarımız için birlikte daha fazlasını yapalım. Yakındaki besleme noktalarını keşfet, mama ve su desteğini paylaş." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Hayvan Dostlarım",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web, Android",
+      "inLanguage": "tr",
+      "description": "Sokak hayvanları besleme noktaları, mama-su doluluk takibi, gönüllü paylaşımları ve 153/112/HAYDİ acil destek rehberi sunan dayanışma uygulaması."
+    }
+  </script>
+  <style>
+    :root {
+      --bg-cream: #F8EFE1;
+      --card-cream: #F8F4EB;
+      --emerald: #348B74;
+      --dark-green: #286B59;
+      --hill-green: #37826B;
+      --orange: #E88714;
+      --orange-hover: #CF7409;
+      --peach: #FEC7A8;
+      --soft-yellow: #F5EAD7;
+      --charcoal: #2B2A28;
+      --muted: #68625A;
+      --white: #FEFFFD;
+      --border: rgba(43, 42, 40, 0.09);
+      --shadow-sm: 0 4px 14px rgba(40, 107, 89, 0.07);
+      --shadow-md: 0 12px 28px rgba(43, 42, 40, 0.11);
+
+      --blue-153: #2563EB;
+      --blue-153-dark: #1D4ED8;
+      --blue-153-soft: #EFF6FF;
+      --red-112: #DC2626;
+      --red-112-dark: #B91C1C;
+      --red-112-soft: #FEF2F2;
+      --green-haydi: #16A34A;
+      --green-haydi-dark: #15803D;
+      --green-haydi-soft: #F0FDF4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: linear-gradient(145deg, #EFE4D2 0%, #E5D7C1 100%);
+      color: var(--charcoal);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      max-height: 920px;
+      background-color: var(--bg-cream);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(34, 48, 42, 0.18);
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        max-width: 1080px;
+        height: 92vh;
+        border-radius: 28px;
+        border: 1px solid rgba(52, 139, 116, 0.22);
+      }
+    }
+
+    /* ================= KARŞILAMA / GİRİŞ EKRANI ================= */
+    #onboardingScreen {
+      position: absolute;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #onboardingScreen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+
+    .onboarding-poster-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-cream);
+    }
+
+    .onboarding-poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .onboarding-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding-top: 32px;
+      background: radial-gradient(circle at 15% 15%, #F2E4CE 0%, transparent 35%),
+                  radial-gradient(circle at 85% 30%, #F2E4CE 0%, transparent 40%),
+                  var(--bg-cream);
+    }
+
+    .brand-title-stack {
+      line-height: 1.02;
+      margin-bottom: 10px;
+    }
+
+    .brand-title-top {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--hill-green);
+      letter-spacing: -0.03em;
+    }
+
+    .brand-title-bottom {
+      font-size: 2.55rem;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: -0.03em;
+      border-bottom: 4px solid var(--orange);
+      display: inline-block;
+      padding-bottom: 2px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--hill-green);
+      max-width: 280px;
+      line-height: 1.35;
+    }
+
+    .onboarding-hero-photo {
+      width: 88%;
+      max-width: 340px;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 26px;
+      box-shadow: 0 14px 30px rgba(55, 130, 107, 0.22);
+      border: 4px solid var(--white);
+      margin: 12px 0 -24px;
+      z-index: 2;
+    }
+
+    .onboarding-bottom-hill {
+      width: 100%;
+      background: var(--hill-green);
+      border-top-left-radius: 50% 34px;
+      border-top-right-radius: 50% 34px;
+      padding: 40px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 -8px 24px rgba(55, 130, 107, 0.18);
+    }
+
+    .onboarding-overlay-controls {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 24px 24px 36px;
+      background: linear-gradient(to top, rgba(35, 89, 72, 0.24) 0%, transparent 32%);
+    }
+
+    .btn-basla {
+      width: 100%;
+      max-width: 310px;
+      background: linear-gradient(135deg, #F2951B 0%, var(--orange) 100%);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 15px 26px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(232, 135, 20, 0.38);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-basla:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .btn-giris-link {
+      margin-top: 10px;
+      background: rgba(40, 107, 89, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quick-skip-pill {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      background: rgba(254, 255, 253, 0.94);
+      color: var(--dark-green);
+      border: 1px solid rgba(52, 139, 116, 0.25);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ================= ÜST BAR ================= */
+    .topbar {
+      padding: 13px 18px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(248, 239, 225, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+    }
+
+    .user-greet {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .avatar-sm {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--emerald);
+    }
+
+    .greet-text h1 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .greet-text p {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .city-select {
+      background: var(--white);
+      border: 1px solid rgba(52, 139, 116, 0.28);
+      color: var(--dark-green);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 7px 11px;
+      border-radius: 12px;
+      outline: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    /* ================= ANA İÇERİK ================= */
+    .main-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px 18px 98px;
+      scroll-behavior: smooth;
+    }
+
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 768px) {
+      .desktop-grid-2 {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 20px;
+        align-items: start;
+      }
+    }
+
+    .emerald-banner {
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--dark-green) 100%);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(40, 107, 89, 0.22);
+      margin-bottom: 16px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .emerald-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .paw-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(254, 255, 253, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .emerald-banner h2 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .emerald-banner span {
+      font-size: 0.77rem;
+      opacity: 0.92;
+    }
+
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quick-tile {
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quick-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(52, 139, 116, 0.35);
+    }
+
+    .tile-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bg-soft-yellow { background: var(--soft-yellow); color: var(--orange); }
+    .bg-peach { background: var(--peach); color: #B45309; }
+    .bg-emerald-soft { background: rgba(52, 139, 116, 0.14); color: var(--dark-green); }
+
+    .quick-tile span {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.22;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-head h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      letter-spacing: -0.01em;
+    }
+
+    .section-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--dark-green);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nearby-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .animal-card {
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .animal-photo {
+      width: 106px;
+      height: 98px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .animal-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .meta-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .dist-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .verified-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--dark-green);
+      background: rgba(52, 139, 116, 0.12);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .animal-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .animal-need {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin: 2px 0 7px;
+    }
+
+    .supply-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .supply-item span {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(43, 42, 40, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill-food {
+      height: 100%;
+      background: var(--orange);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill-water {
+      height: 100%;
+      background: var(--blue-153);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .card-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-orange-sm {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 10px rgba(232, 135, 20, 0.24);
+    }
+
+    .btn-water-sm {
+      background: var(--blue-153-soft);
+      color: var(--blue-153-dark);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .activity-card {
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .activity-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .activity-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .activity-thumb {
+      width: 54px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    /* ================= HARİTA SEKMESİ ================= */
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .chip-btn {
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      color: var(--charcoal);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip-btn.active {
+      background: var(--dark-green);
+      color: var(--white);
+      border-color: var(--dark-green);
+    }
+
+    .map-search-bar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .map-search-bar input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 0.88rem;
+      background: transparent;
+      color: var(--charcoal);
+    }
+
+    .interactive-map-box {
+      position: relative;
+      height: 300px;
+      border-radius: 22px;
+      background: #E7E1D2;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 14px;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.65) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(255,255,255,0.65) 2px, transparent 2px),
+        radial-gradient(circle at 30% 40%, rgba(52, 139, 116, 0.16) 0%, transparent 45%);
+      background-size: 48px 48px, 48px 48px, 100% 100%;
+    }
+
+    .map-road {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .map-pin {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: var(--emerald);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      border: 2px solid var(--white);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .map-pin.selected {
+      background: var(--orange);
+      transform: rotate(-45deg) scale(1.14);
+      z-index: 5;
+    }
+
+    .map-pin svg {
+      transform: rotate(45deg);
+    }
+
+    .map-tooltip {
+      position: absolute;
+      background: var(--white);
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      z-index: 6;
+    }
+
+    .map-bottom-card {
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ================= YARDIM ET (153 MAVİ, 112 KIRMIZI, HAYDİ YEŞİL) ================= */
+    .emergency-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .emerg-card {
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid transparent;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .emerg-153 {
+      background: var(--blue-153-soft);
+      border-color: rgba(37, 99, 235, 0.24);
+    }
+    .emerg-153 .emerg-badge { background: var(--blue-153); color: #FFFFFF; }
+    .emerg-153 .emerg-title { color: #1E3A8A; }
+    .btn-153 {
+      background: linear-gradient(135deg, var(--blue-153) 0%, var(--blue-153-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .emerg-112 {
+      background: var(--red-112-soft);
+      border-color: rgba(220, 38, 38, 0.24);
+    }
+    .emerg-112 .emerg-badge { background: var(--red-112); color: #FFFFFF; }
+    .emerg-112 .emerg-title { color: #7F1D1D; }
+    .btn-112 {
+      background: linear-gradient(135deg, var(--red-112) 0%, var(--red-112-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+    }
+
+    .emerg-haydi {
+      background: var(--green-haydi-soft);
+      border-color: rgba(22, 163, 74, 0.25);
+    }
+    .emerg-haydi .emerg-badge { background: var(--green-haydi); color: #FFFFFF; }
+    .emerg-haydi .emerg-title { color: #14532D; }
+    .btn-haydi {
+      background: linear-gradient(135deg, var(--green-haydi) 0%, var(--green-haydi-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+    }
+
+    .emerg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .emerg-badge {
+      font-size: 1.02rem;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 12px;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .emerg-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .emerg-desc {
+      font-size: 0.8rem;
+      color: var(--charcoal);
+      line-height: 1.42;
+    }
+
+    .emerg-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-emerg {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn-copy-loc {
+      background: var(--white);
+      color: var(--charcoal);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ================= PAYLAŞIMLAR & HİKAYELER ================= */
+    .stories-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .story-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .story-ring {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--orange), var(--emerald));
+    }
+
+    .story-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--bg-cream);
+    }
+
+    .story-item span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .post-card {
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .post-user {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .post-photo {
+      width: 100%;
+      height: 210px;
+      border-radius: 16px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .post-caption {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .post-footer {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .like-btn {
+      background: none;
+      border: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--charcoal);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .comment-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .comment-box.open {
+      display: block;
+    }
+
+    .comment-item {
+      font-size: 0.78rem;
+      margin-bottom: 5px;
+      color: var(--charcoal);
+    }
+
+    .comment-input-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .comment-input-row input {
+      flex: 1;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      outline: none;
+    }
+
+    /* ================= PROFİL & ROZETLER (100 - 600 - 1000 - 1700) ================= */
+    .profile-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 0 12px;
+    }
+
+    .profile-avatar-lg {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--emerald);
+      margin-bottom: 8px;
+    }
+
+    .role-pill {
+      background: rgba(52, 139, 116, 0.14);
+      color: var(--dark-green);
+      font-size: 0.77rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .stats-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      margin: 14px 0 6px;
+    }
+
+    .stat-box {
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--charcoal);
+    }
+
+    .stat-box span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge-milestones {
+      background: var(--card-cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .level-progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(43, 42, 40, 0.08);
+      overflow: hidden;
+      margin: 10px 0 4px;
+    }
+
+    .level-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald) 0%, var(--orange) 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .milestone-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .milestone-grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .milestone-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .milestone-card.unlocked {
+      border-color: var(--orange);
+      background: #FFF9EE;
+    }
+
+    .milestone-card strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--dark-green);
+    }
+
+    .milestone-card .badge-name {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin: 2px 0;
+    }
+
+    .milestone-card .badge-status {
+      font-size: 0.69rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .point-rules-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    /* ================= ALT MENÜ ================= */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--hill-green);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 8px 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 40;
+      box-shadow: 0 -6px 22px rgba(40, 107, 89, 0.22);
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: rgba(254, 255, 253, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 4px;
+      border-radius: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item.active {
+      color: var(--white);
+      background: var(--orange);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(232, 135, 20, 0.38);
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(28, 28, 28, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 85;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-cream);
+      border-radius: 24px;
+      padding: 20px;
+      width: 100%;
+      max-width: 380px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      margin-top: 6px;
+      margin-bottom: 12px;
+      color: var(--charcoal);
+    }
+
+    #confettiCanvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    .toast {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--charcoal);
+      color: var(--white);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      z-index: 110;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      white-space: nowrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <canvas id="confettiCanvas"></canvas>
+    <div id="toast" class="toast">İşlem tamamlandı!</div>
+
+    <!-- ================= KARŞILAMA / GİRİŞ EKRANI ================= -->
+    <section id="onboardingScreen" aria-label="Hayvan Dostlarım Karşılama Ekranı">
+      <button class="quick-skip-pill" onclick="enterApp()">Hızlı Giriş →</button>
+      <div class="onboarding-poster-wrap">
+        <img
+          src="1000153702_5.png"
+          alt="Hayvan Dostlarım Karşılama Afişi"
+          class="onboarding-poster-img"
+          onerror="this.style.display='none'; document.getElementById('onboardingFallback').style.display='flex';"
+        />
+        <div id="onboardingFallback" class="onboarding-fallback" style="display:none;">
+          <div>
+            <div style="width:72px; height:72px; margin:0 auto 6px; display:flex; align-items:center; justify-content:center;">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="#348B74">
+                <circle cx="16" cy="24" r="6.5"/><circle cx="27" cy="14" r="7"/>
+                <circle cx="40" cy="14" r="7"/><circle cx="50" cy="24" r="6.5"/>
+                <path d="M32 25c-10 0-17 7.5-17 15.5 0 5.5 4.2 8.5 9.5 8.5 3.2 0 5.4-1.3 7.5-1.3s4.3 1.3 7.5 1.3c5.3 0 9.5-3 9.5-8.5C49 32.5 42 25 32 25zm0 18.5c-2.6-2.3-6.5-5.3-6.5-8.2 0-2.1 1.6-3.6 3.5-3.6 1.3 0 2.4.7 3 1.8.6-1.1 1.7-1.8 3-1.8 1.9 0 3.5 1.5 3.5 3.6 0 2.9-3.9 5.9-6.5 8.2z"/>
+              </svg>
+            </div>
+            <div class="brand-title-stack">
+              <div class="brand-title-top">Hayvan</div>
+              <div class="brand-title-bottom">Dostlarım</div>
+            </div>
+            <p class="brand-subtitle">Minik dostlarımız için birlikte daha fazlasını yapalım ❤️</p>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=80"
+            alt="Köpek ve Kedi Dostluğu"
+            class="onboarding-hero-photo"
+          />
+          <div class="onboarding-bottom-hill">
+            <button class="btn-basla" onclick="enterApp()">Başla <span>→</span></button>
+            <button class="btn-giris-link" onclick="enterApp()">Zaten hesabın var mı? <strong>Giriş Yap</strong></button>
+          </div>
+        </div>
+
+        <div class="onboarding-overlay-controls">
+          <button class="btn-basla" onclick="enterApp()">Başla <span>→</span></button>
+          <button class="btn-giris-link" onclick="enterApp()">Zaten hesabın var mı? <strong>Giriş Yap</strong></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÜST BAR ================= -->
+    <header class="topbar">
+      <div class="user-greet">
+        <img
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
+          alt="Vahit Profil"
+          class="avatar-sm"
+        />
+        <div class="greet-text">
+          <h1>Merhaba Vahit 👋</h1>
+          <p id="citySubtitle">Kocaeli • Bugün minik dostlarımız için harika bir gün!</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <select id="citySelector" class="city-select" aria-label="Şehir Seçin"></select>
+        <button class="icon-btn" onclick="showToast('3 yeni besleme ve mama güncellemesi var!')" aria-label="Bildirimler">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================= ANA İÇERİK ================= -->
+    <main class="main-scroll">
+      <div id="tab-home" class="tab-view active">
+        <div class="desktop-grid-2">
+          <div>
+            <div class="emerald-banner" onclick="switchTab('profile')">
+              <div class="emerald-banner-left">
+                <div class="paw-circle">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#FEFFFD">
+                    <circle cx="6.5" cy="9.5" r="2.2"/><circle cx="10.5" cy="6" r="2.3"/>
+                    <circle cx="14.5" cy="6" r="2.3"/><circle cx="18" cy="9.5" r="2.2"/>
+                    <path d="M12 10.5c-3.5 0-6 2.5-6 5.2 0 1.9 1.5 3.3 3.4 3.3 1.1 0 1.9-.5 2.6-.5s1.5.5 2.6.5c1.9 0 3.4-1.4 3.4-3.3 0-2.7-2.5-5.2-6-5.2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2 id="fedBannerTitle">Bugün 12 hayvan beslendi ❤️</h2>
+                  <span>Su +15 • Mama +20 • Yeni Nokta +25 Pati Puanı</span>
+                </div>
+              </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </div>
+
+            <div class="quick-actions-grid">
+              <div class="quick-tile" onclick="openAddModal()">
+                <div class="tile-icon-box bg-soft-yellow">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <span>Yeni Nokta (+25p)</span>
+              </div>
+              <div class="quick-tile" onclick="switchTab('help')">
+                <div class="tile-icon-box bg-peach">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </div>
+                <span>Yardım Et (153/112)</span>
+              </div>
+              <div class="quick-tile" onclick="donateFood()">
+                <div class="tile-icon-box bg-emerald-soft">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+                  </svg>
+                </div>
+                <span>Mama Bağışı</span>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h3>Yakındaki Besleme Noktaları</h3>
+              <button class="section-link" onclick="switchTab('map')">Haritada Gör →</button>
+            </div>
+            <div id="nearbyList" class="nearby-list"></div>
+          </div>
+
+          <div>
+            <div class="section-head">
+              <h3>Son Etkinlikler</h3>
+              <button class="section-link" onclick="switchTab('feed')">Paylaşımlar</button>
+            </div>
+            <div id="recentActivities"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-map" class="tab-view">
+        <div class="section-head">
+          <h3>Besleme Haritası (<span id="mapCityLabel">Kocaeli</span>)</h3>
+          <button class="btn-orange-sm" onclick="openAddModal()">+ Nokta (+25p)</button>
+        </div>
+        <div class="map-search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#68625A" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="mapSearchInput" placeholder="Mahalle veya besleme noktası ara..." oninput="renderMap()" />
+        </div>
+        <div class="filter-chips">
+          <button class="chip-btn active" data-filter="all" onclick="setMapFilter('all', this)">Tümü</button>
+          <button class="chip-btn" data-filter="lowFood" onclick="setMapFilter('lowFood', this)">Mama İhtiyacı (%50 altı)</button>
+          <button class="chip-btn" data-filter="lowWater" onclick="setMapFilter('lowWater', this)">Su İhtiyacı (%50 altı)</button>
+        </div>
+
+        <div class="interactive-map-box" id="interactiveMap">
+          <div class="map-road" style="top:35%; left:0; right:0; height:14px; transform:rotate(-6deg);"></div>
+          <div class="map-road" style="top:0; bottom:0; left:48%; width:14px; transform:rotate(12deg);"></div>
+          <div class="map-tooltip" id="mapTooltip" style="top:22%; left:34%;">Mama noktası • 350 m →</div>
+          <div id="mapPinsContainer"></div>
+        </div>
+
+        <div class="map-bottom-card" id="selectedMapCard"></div>
+      </div>
+
+      <div id="tab-help" class="tab-view">
+        <div class="section-head">
+          <h3>Acil Müdahale & İhbar Hatları</h3>
+          <span style="font-size:0.76rem; font-weight:700; color:var(--dark-green);">7/24 Aktif</span>
+        </div>
+
+        <div class="emergency-stack">
+          <div class="emerg-card emerg-153">
+            <div class="emerg-top">
+              <div>
+                <div class="emerg-title">Alo 153 Belediye Veteriner & Çözüm</div>
+                <div style="font-size:0.74rem; color:#1E40AF; font-weight:600;">Yaralı, hasta veya bakıma muhtaç sokak hayvanları</div>
+              </div>
+              <span class="emerg-badge">153</span>
+            </div>
+            <p class="emerg-desc">Belediye veteriner işleri mobil ekiplerini bulunduğunuz konuma yönlendirmek ve tedavi kaydı açmak için doğrudan arayın.</p>
+            <div class="emerg-actions">
+              <a href="tel:153" class="btn-emerg btn-153" onclick="showToast('Alo 153 Belediye Veteriner Hattı aranıyor...')">📞 153 Hemen Ara</a>
+              <button class="btn-copy-loc" onclick="copyCurrentLocation('153')">📍 Konum Kopyala</button>
+            </div>
+          </div>
+
+          <div class="emerg-card emerg-112">
+            <div class="emerg-top">
+              <div>
+                <div class="emerg-title">112 Acil Çağrı Merkezi</div>
+                <div style="font-size:0.74rem; color:#991B1B; font-weight:600;">Trafik kazası, mahsur kalma ve hayati tehlike</div>
+              </div>
+              <span class="emerg-badge">112</span>
+            </div>
+            <p class="emerg-desc">Trafik kazası geçiren, yüksekte/kuyuda mahsur kalan veya acil kurtarma gerektiren durumlarda 112 Acil ekiplerine ulaşın.</p>
+            <div class="emerg-actions">
+              <a href="tel:112" class="btn-emerg btn-112" onclick="showToast('112 Acil Çağrı Merkezi aranıyor...')">🚨 112 Acil Ara</a>
+              <button class="btn-copy-loc" onclick="copyCurrentLocation('112')">📍 Konum Kopyala</button>
+            </div>
+          </div>
+
+          <div class="emerg-card emerg-haydi">
+            <div class="emerg-top">
+              <div>
+                <div class="emerg-title">HAYDİ — Hayvan Durum İzleme Polisi</div>
+                <div style="font-size:0.74rem; color:#166534; font-weight:600;">5199 Sayılı Hayvanları Koruma Kanunu İhbarı</div>
+              </div>
+              <span class="emerg-badge">HAYDİ</span>
+            </div>
+            <p class="emerg-desc">Sokak hayvanlarına yönelik şiddet, istismar, zehirleme veya terk edilme vakalarını Emniyet Çevre, Doğa ve Hayvanları Koruma Bürosu'na bildirin.</p>
+            <div class="emerg-actions">
+              <a href="tel:112" class="btn-emerg btn-haydi" onclick="showToast('HAYDİ İhbar Hattı bağlanıyor...')">🛡️ HAYDİ İhbar / Ara</a>
+              <button class="btn-copy-loc" onclick="copyCurrentLocation('HAYDİ')">📍 Konum Kopyala</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-feed" class="tab-view">
+        <div class="section-head">
+          <h3>Gönüllü Hikayeleri & Paylaşımlar</h3>
+          <button class="btn-orange-sm" onclick="openPostModal()">+ Fotoğraf Paylaş</button>
+        </div>
+        <div class="stories-row" id="storiesRow"></div>
+        <div id="postsList"></div>
+      </div>
+
+      <div id="tab-profile" class="tab-view">
+        <div class="profile-hero">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80"
+            alt="Vahit"
+            class="profile-avatar-lg"
+          />
+          <h2 style="font-size:1.22rem; font-weight:900;">Vahit</h2>
+          <span class="role-pill">🐾 Aktif Gönüllü • <span id="profileCityText">Kocaeli</span></span>
+
+          <div class="stats-trio">
+            <div class="stat-box">
+              <strong id="statFeedCount">28</strong>
+              <span>Besleme</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statContribCount">12</strong>
+              <span>Katkı</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statPoints">250</strong>
+              <span>Pati Puanı</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge-milestones">
+          <div class="section-head" style="margin-bottom:2px;">
+            <h3>Rozet Seviyeleri (100 – 600 – 1000 – 1700)</h3>
+            <button class="section-link" onclick="addBonusPoints(150, 'Bonus Puan')">+150 Puan Test</button>
+          </div>
+          <p id="nextBadgeHint" style="font-size:0.76rem; color:var(--muted);">600 Puan rozetine 350 puan kaldı</p>
+          <div class="level-progress-track">
+            <div id="levelProgressBar" class="level-progress-fill" style="width:14%;"></div>
+          </div>
+
+          <div class="milestone-grid-4">
+            <div class="milestone-card" id="badge100" onclick="triggerCelebration('100 Puan • Pati Dostu Rozeti!')">
+              <strong>100 Puan</strong>
+              <span class="badge-name">Pati Dostu</span>
+              <span class="badge-status" id="badge100Label">Kilitli</span>
+            </div>
+            <div class="milestone-card" id="badge600" onclick="triggerCelebration('600 Puan • Altın Mama Kahramanı!')">
+              <strong>600 Puan</strong>
+              <span class="badge-name">Mama Kahramanı</span>
+              <span class="badge-status" id="badge600Label">Kilitli</span>
+            </div>
+            <div class="milestone-card" id="badge1000" onclick="triggerCelebration('1000 Puan • Şehir Koruyucusu!')">
+              <strong>1000 Puan</strong>
+              <span class="badge-name">Şehir Koruyucusu</span>
+              <span class="badge-status" id="badge1000Label">Kilitli</span>
+            </div>
+            <div class="milestone-card" id="badge1700" onclick="triggerCelebration('1700 Puan • Doğa Efsanesi!')">
+              <strong>1700 Puan</strong>
+              <span class="badge-name">Doğa Efsanesi</span>
+              <span class="badge-status" id="badge1700Label">Kilitli</span>
+            </div>
+          </div>
+
+          <div class="point-rules-box">
+            <span>💧 Su Değiştirme: +15 Puan</span>
+            <span>🥣 Mama Doldurma: +20 Puan</span>
+            <span>📍 Yeni Nokta: +25 Puan</span>
+          </div>
+        </div>
+
+        <div class="emerald-banner" onclick="switchTab('home')">
+          <div class="emerald-banner-left">
+            <div class="paw-circle">🏆</div>
+            <div>
+              <h2>Doğanın kahramanı olmaya devam et!</h2>
+              <span>1700 puana ulaşarak tüm rozetleri tamamla</span>
+            </div>
+          </div>
+          <span>→</span>
+        </div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Alt Menü">
+      <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        <span>Ana Sayfa</span>
+      </button>
+      <button class="nav-item" data-tab="map" onclick="switchTab('map')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>Harita</span>
+      </button>
+      <button class="nav-item" data-tab="help" onclick="switchTab('help')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span>Yardım Et</span>
+      </button>
+      <button class="nav-item" data-tab="feed" onclick="switchTab('feed')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+        </svg>
+        <span>Paylaşımlar</span>
+      </button>
+      <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+
+    <div id="addModal" class="modal-backdrop">
+      <div class="modal-box">
+        <div class="section-head">
+          <h3>Yeni Besleme Noktası (+25 Puan)</h3>
+          <button class="section-link" onclick="closeModals()">Kapat ✕</button>
+        </div>
+        <label style="font-size:0.8rem; font-weight:700;">Nokta Adı / Mahalle</label>
+        <input id="newPointTitle" class="form-input" placeholder="Örn: Yahya Kaptan Parkı Kedileri" />
+        <label style="font-size:0.8rem; font-weight:700;">İhtiyaç Durumu</label>
+        <select id="newPointNeed" class="form-input">
+          <option value="Mama ve su takviyesi bekliyor">Mama ve su takviyesi bekliyor</option>
+          <option value="Taze su yenilendi, mama bekleniyor">Taze su yenilendi, mama bekleniyor</option>
+          <option value="Yeni nokta oluşturuldu">Yeni nokta oluşturuldu</option>
+        </select>
+        <button class="btn-basla" style="max-width:100%; font-size:0.95rem; padding:12px;" onclick="saveNewPoint()">
+          Noktayı Oluştur (+25 Puan)
+        </button>
+      </div>
+    </div>
+
+    <div id="postModal" class="modal-backdrop">
+      <div class="modal-box">
+        <div class="section-head">
+          <h3>Besleme Fotoğrafı Paylaş</h3>
+          <button class="section-link" onclick="closeModals()">Kapat ✕</button>
+        </div>
+        <label style="font-size:0.8rem; font-weight:700;">Açıklamanız</label>
+        <input id="newPostCaption" class="form-input" placeholder="Bugün minik dostlarımızın karnını doyurduk ❤️" />
+        <label style="font-size:0.8rem; font-weight:700;">Fotoğraf Seç (İsteğe Bağlı)</label>
+        <input type="file" id="newPostFile" accept="image/*" class="form-input" />
+        <button class="btn-basla" style="max-width:100%; font-size:0.95rem; padding:12px;" onclick="saveNewPost()">
+          Toplulukla Paylaş (+20 Puan)
+        </button>
+      </div>
+    </div>
+
+    <div id="storyModal" class="modal-backdrop" onclick="closeModals()">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="section-head">
+          <h3 id="storyModalTitle">Gönüllü Hikayesi</h3>
+          <button class="section-link" onclick="closeModals()">Kapat ✕</button>
+        </div>
+        <img id="storyModalImg" src="" alt="Hikaye" style="width:100%; height:220px; object-fit:cover; border-radius:16px; margin-bottom:10px;" />
+        <p id="storyModalCaption" style="font-size:0.85rem; color:var(--charcoal); font-weight:600;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CITIES_81 = [
+      "Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın","Balıkesir",
+      "Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli",
+      "Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari",
+      "Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir",
+      "Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla","Muş","Nevşehir",
+      "Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat",
+      "Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt","Karaman",
+      "Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"
+    ];
+
+    const BADGE_MILESTONES = [100, 600, 1000, 1700];
+
+    let state = {
+      city: "Kocaeli",
+      fedCount: 12,
+      userFeedCount: 28,
+      contribCount: 12,
+      points: 250,
+      selectedPinId: 1,
+      mapFilter: "all",
+      pointsList: [
+        {
+          id: 1,
+          title: "Seka Park Sahil Tekirleri",
+          dist: "350 m",
+          need: "Mama kabı azaldı, taze su hazır",
+          foodPct: 35,
+          waterPct: 85,
+          photo: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80",
+          x: 52, y: 54
+        },
+        {
+          id: 2,
+          title: "İzmit Merkez Pati Yuvası",
+          dist: "620 m",
+          need: "Su değiştirme ve mama desteği bekleniyor",
+          foodPct: 60,
+          waterPct: 40,
+          photo: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=600&q=80",
+          x: 28, y: 38
+        },
+        {
+          id: 3,
+          title: "Cumhuriyet Parkı Dost Noktası",
+          dist: "900 m",
+          need: "Kaplar düzenli kontrol ediliyor",
+          foodPct: 80,
+          waterPct: 75,
+          photo: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=600&q=80",
+          x: 74, y: 42
+        }
+      ],
+      activities: [
+        {
+          user: "Ayşe Yılmaz",
+          action: "Mama kaplarını doldurdu (+20p)",
+          time: "2 saat önce",
+          avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80",
+          thumb: "https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=200&q=80"
+        },
+        {
+          user: "Mert Kaya",
+          action: "Su kaplarını değiştirdi (+15p)",
+          time: "4 saat önce",
+          avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+          thumb: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=200&q=80"
+        }
+      ],
+      posts: [
+        {
+          id: 101,
+          user: "Ece Demir",
+          time: "2 saat önce",
+          avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80",
+          photo: "https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=800&q=80",
+          caption: "Bugün sokak kedilerini taze mamayla besledik ❤️",
+          likes: 124,
+          liked: false,
+          comments: ["Ellerinize sağlık, çok tatlı görünüyorlar!", "Harika bir paylaşım 🐾"]
+        },
+        {
+          id: 102,
+          user: "Mert Kaya",
+          time: "5 saat önce",
+          avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+          photo: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80",
+          caption: "Parktaki dostlarımızın su kapları tertemiz yenilendi 🐾",
+          likes: 89,
+          liked: false,
+          comments: ["Su kapları çok önemli, teşekkürler!"]
+        }
+      ]
+    };
+
+    function initApp() {
+      const select = document.getElementById("citySelector");
+      CITIES_81.forEach(city => {
+        const opt = document.createElement("option");
+        opt.value = city;
+        opt.textContent = city;
+        if (city === "Kocaeli") opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      select.addEventListener("change", (e) => {
+        state.city = e.target.value;
+        document.getElementById("citySubtitle").textContent = `${state.city} • Bugün minik dostlarımız için harika bir gün!`;
+        document.getElementById("mapCityLabel").textContent = state.city;
+        document.getElementById("profileCityText").textContent = state.city;
+        showToast(`${state.city} bölgesi besleme noktaları yüklendi`);
+      });
+
+      renderAll();
+    }
+
+    function enterApp() {
+      document.getElementById("onboardingScreen").classList.add("hidden");
+    }
+
+    function switchTab(tabKey) {
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`tab-${tabKey}`).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabKey);
+      });
+    }
+
+    function renderAll() {
+      renderNearby();
+      renderActivities();
+      renderMap();
+      renderStoriesAndPosts();
+      renderStats();
+    }
+
+    function renderNearby() {
+      const container = document.getElementById("nearbyList");
+      container.innerHTML = state.pointsList.map(item => `
+        <div class="animal-card">
+          <img src="${item.photo}" alt="${item.title}" class="animal-photo" />
+          <div class="animal-info">
+            <div class="meta-row-top">
+              <span class="dist-badge">📍 ${item.dist}</span>
+              <span class="verified-pill">✓ Doğrulanmış Nokta</span>
+            </div>
+            <div class="animal-title">${item.title}</div>
+            <div class="animal-need">${item.need}</div>
+            <div class="supply-bars">
+              <div class="supply-item">
+                <span>Mama</span>
+                <span>%${item.foodPct}</span>
+                <div class="bar-track" style="grid-column:1 / -1;">
+                  <div class="bar-fill-food" style="width:${item.foodPct}%;"></div>
+                </div>
+              </div>
+              <div class="supply-item">
+                <span>Su</span>
+                <span>%${item.waterPct}</span>
+                <div class="bar-track" style="grid-column:1 / -1;">
+                  <div class="bar-fill-water" style="width:${item.waterPct}%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-action-row">
+              <button class="btn-water-sm" onclick="refillWater(${item.id})">💧 Su Değiştir (+15p)</button>
+              <button class="btn-orange-sm" onclick="refillFood(${item.id})">🥣 Mama Doldur (+20p)</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderActivities() {
+      const container = document.getElementById("recentActivities");
+      container.innerHTML = state.activities.map(act => `
+        <div class="activity-card">
+          <div class="activity-left">
+            <img src="${act.avatar}" alt="${act.user}" class="activity-avatar" />
+            <div>
+              <div style="font-size:0.84rem; font-weight:800;">${act.user}</div>
+              <div style="font-size:0.75rem; color:var(--muted);">${act.action} • ${act.time}</div>
+            </div>
+          </div>
+          <img src="${act.thumb}" alt="Etkinlik" class="activity-thumb" />
+        </div>
+      `).join("");
+    }
+
+    function setMapFilter(filterKey, btnEl) {
+      state.mapFilter = filterKey;
+      document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderMap();
+    }
+
+    function renderMap() {
+      const pinsBox = document.getElementById("mapPinsContainer");
+      const query = (document.getElementById("mapSearchInput")?.value || "").toLowerCase();
+
+      const filtered = state.pointsList.filter(p => {
+        const matchesText = p.title.toLowerCase().includes(query);
+        if (!matchesText) return false;
+        if (state.mapFilter === "lowFood") return p.foodPct < 50;
+        if (state.mapFilter === "lowWater") return p.waterPct < 50;
+        return true;
+      });
+
+      pinsBox.innerHTML = filtered.map(p => `
+        <div
+          class="map-pin ${p.id === state.selectedPinId ? "selected" : ""}"
+          style="left:${p.x}%; top:${p.y}%;"
+          onclick="selectMapPin(${p.id})"
+          title="${p.title}"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="14" r="4"/><circle cx="7" cy="9" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="9" r="2"/>
+          </svg>
+        </div>
+      `).join("");
+
+      const activePoint = filtered.find(p => p.id === state.selectedPinId) || filtered[0] || state.pointsList[0];
+      const tooltip = document.getElementById("mapTooltip");
+      if (activePoint) {
+        tooltip.style.display = "block";
+        tooltip.style.left = Math.min(activePoint.x, 54) + "%";
+        tooltip.style.top = Math.max(activePoint.y - 18, 8) + "%";
+        tooltip.textContent = `${activePoint.title} • ${activePoint.dist} →`;
+
+        document.getElementById("selectedMapCard").innerHTML = `
+          <img src="${activePoint.photo}" alt="${activePoint.title}" style="width:76px; height:76px; border-radius:14px; object-fit:cover;" />
+          <div style="flex:1;">
+            <div style="font-size:0.94rem; font-weight:800;">${activePoint.title}</div>
+            <div style="font-size:0.76rem; color:var(--muted); margin:3px 0 8px;">📍 ${activePoint.dist} • Mama %${activePoint.foodPct} • Su %${activePoint.waterPct}</div>
+            <div class="card-action-row">
+              <button class="btn-water-sm" onclick="refillWater(${activePoint.id})">💧 Su (+15p)</button>
+              <button class="btn-orange-sm" onclick="refillFood(${activePoint.id})">🥣 Mama (+20p)</button>
+            </div>
+          </div>
+        `;
+      } else {
+        tooltip.style.display = "none";
+        document.getElementById("selectedMapCard").innerHTML = `<div style="font-size:0.84rem; color:var(--muted);">Seçili filtreye uygun nokta bulunamadı.</div>`;
+      }
+    }
+
+    function selectMapPin(id) {
+      state.selectedPinId = id;
+      renderMap();
+    }
+
+    function renderStoriesAndPosts() {
+      const stories = [
+        { name: "Ece", img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=200&q=80", cap: "Sahil tekirleri taze mamayla buluştu 🐾" },
+        { name: "Mert", img: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=200&q=80", cap: "Merkez parktaki dostlarımızın su kapları yenilendi 💧" },
+        { name: "Zeynep", img: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=200&q=80", cap: "Sabah besleme turundan kareler ❤️" },
+        { name: "Can", img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=200&q=80", cap: "Gönüllü ekiplerimiz sahada!" }
+      ];
+
+      document.getElementById("storiesRow").innerHTML = stories.map((s, idx) => `
+        <div class="story-item" onclick="openStory(${idx})">
+          <div class="story-ring"><img src="${s.img}" alt="${s.name}" /></div>
+          <span>${s.name}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("postsList").innerHTML = state.posts.map(post => `
+        <article class="post-card">
+          <div class="post-header">
+            <div class="post-user">
+              <img src="${post.avatar}" alt="${post.user}" class="activity-avatar" />
+              <div>
+                <div style="font-size:0.88rem; font-weight:800;">${post.user}</div>
+                <div style="font-size:0.74rem; color:var(--muted);">${post.time}</div>
+              </div>
+            </div>
+          </div>
+          <img src="${post.photo}" alt="Paylaşım" class="post-photo" />
+          <p class="post-caption">${post.caption}</p>
+          <div class="post-footer">
+            <button class="like-btn" onclick="toggleLike(${post.id})">
+              ${post.liked ? "❤️" : "🤍"} ${post.likes}
+            </button>
+            <button class="like-btn" onclick="toggleComments(${post.id})">
+              💬 ${post.comments.length} Yorum
+            </button>
+            <span style="margin-left:auto; color:var(--dark-green); cursor:pointer;" onclick="showToast('Paylaşım bağlantısı kopyalandı')">↗ Paylaş</span>
+          </div>
+          <div class="comment-box" id="comments-${post.id}">
+            ${post.comments.map(c => `<div class="comment-item">• ${c}</div>`).join("")}
+            <div class="comment-input-row">
+              <input type="text" id="commentInput-${post.id}" placeholder="Yorum yaz..." />
+              <button class="btn-orange-sm" onclick="addComment(${post.id})">Gönder</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openStory(index) {
+      const stories = [
+        { name: "Ece", img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80", cap: "Sahil tekirleri taze mamayla buluştu 🐾" },
+        { name: "Mert", img: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80", cap: "Merkez parktaki dostlarımızın su kapları yenilendi 💧" },
+        { name: "Zeynep", img: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80", cap: "Sabah besleme turundan kareler ❤️" },
+        { name: "Can", img: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80", cap: "Gönüllü ekiplerimiz sahada!" }
+      ];
+      const item = stories[index];
+      document.getElementById("storyModalTitle").textContent = `${item.name} • Gönüllü Hikayesi`;
+      document.getElementById("storyModalImg").src = item.img;
+      document.getElementById("storyModalCaption").textContent = item.cap;
+      document.getElementById("storyModal").classList.add("open");
+    }
+
+    function toggleLike(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (p) {
+        p.liked = !p.liked;
+        p.likes += p.liked ? 1 : -1;
+        renderStoriesAndPosts();
+      }
+    }
+
+    function toggleComments(id) {
+      document.getElementById(`comments-${id}`).classList.toggle("open");
+    }
+
+    function addComment(id) {
+      const input = document.getElementById(`commentInput-${id}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const p = state.posts.find(x => x.id === id);
+      if (p) {
+        p.comments.push(`Vahit: ${text}`);
+        renderStoriesAndPosts();
+        document.getElementById(`comments-${id}`).classList.add("open");
+        showToast("Yorumunuz eklendi");
+      }
+    }
+
+    function refillWater(id) {
+      const p = state.pointsList.find(x => x.id === id);
+      if (p) {
+        p.waterPct = 100;
+        p.need = "Su kabı taze su ile değiştirildi ✓";
+        state.userFeedCount += 1;
+        addBonusPoints(15, "Su Değiştirme");
+        renderNearby();
+        renderMap();
+      }
+    }
+
+    function refillFood(id) {
+      const p = state.pointsList.find(x => x.id === id);
+      if (p) {
+        p.foodPct = 100;
+        p.need = "Mama kabı dolduruldu ✓";
+        state.fedCount += 1;
+        state.userFeedCount += 1;
+        document.getElementById("fedBannerTitle").textContent = `Bugün ${state.fedCount} hayvan beslendi ❤️`;
+        addBonusPoints(20, "Mama Doldurma");
+        renderNearby();
+        renderMap();
+      }
+    }
+
+    function donateFood() {
+      state.contribCount += 1;
+      addBonusPoints(20, "Mama Bağışı");
+      showToast("Mama bağışı kaydedildi! +20 Pati Puanı");
+    }
+
+    function copyCurrentLocation(serviceName) {
+      const text = `${state.city} Merkez - Hayvan Dostlarım Acil Bildirim Konumu (${serviceName})`;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      showToast(`${serviceName} için ${state.city} konumu kopyalandı!`);
+    }
+
+    function openAddModal() {
+      document.getElementById("addModal").classList.add("open");
+    }
+
+    function openPostModal() {
+      document.getElementById("postModal").classList.add("open");
+    }
+
+    function closeModals() {
+      document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+    }
+
+    function saveNewPoint() {
+      const title = document.getElementById("newPointTitle").value.trim() || `${state.city} Yeni Besleme Noktası`;
+      const need = document.getElementById("newPointNeed").value;
+      state.pointsList.unshift({
+        id: Date.now(),
+        title,
+        dist: "180 m",
+        need,
+        foodPct: 75,
+        waterPct: 75,
+        photo: "https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=600&q=80",
+        x: 42 + Math.floor(Math.random() * 26),
+        y: 32 + Math.floor(Math.random() * 34)
+      });
+      state.contribCount += 1;
+      closeModals();
+      renderAll();
+      addBonusPoints(25, "Yeni Nokta Oluşturma");
+    }
+
+    function saveNewPost() {
+      const caption = document.getElementById("newPostCaption").value.trim() || "Bugün sokak dostlarımızı besledik ❤️";
+      const fileInput = document.getElementById("newPostFile");
+      const defaultPhoto = "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80";
+
+      const finalize = (imgSrc) => {
+        state.posts.unshift({
+          id: Date.now(),
+          user: "Vahit",
+          time: "Az önce",
+          avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
+          photo: imgSrc,
+          caption,
+          likes: 1,
+          liked: true,
+          comments: []
+        });
+        closeModals();
+        renderStoriesAndPosts();
+        addBonusPoints(20, "Fotoğraf Paylaşımı");
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => finalize(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finalize(defaultPhoto);
+      }
+    }
+
+    function addBonusPoints(amount, reasonText) {
+      const prev = state.points;
+      state.points += amount;
+      renderStats();
+      showToast(`${reasonText}: +${amount} Pati Puanı (Toplam: ${state.points})`);
+
+      for (const m of BADGE_MILESTONES) {
+        if (prev < m && state.points >= m) {
+          triggerCelebration(`${m} Puan Rozeti Açıldı!`);
+          break;
+        }
+      }
+    }
+
+    function renderStats() {
+      document.getElementById("statFeedCount").textContent = state.userFeedCount;
+      document.getElementById("statContribCount").textContent = state.contribCount;
+      document.getElementById("statPoints").textContent = state.points;
+
+      const pct = Math.min(100, Math.round((state.points / 1700) * 100));
+      document.getElementById("levelProgressBar").style.width = `${pct}%`;
+
+      const nextTarget = BADGE_MILESTONES.find(m => state.points < m);
+      document.getElementById("nextBadgeHint").textContent = nextTarget
+        ? `${nextTarget} Puan rozetine ${nextTarget - state.points} puan kaldı`
+        : "Tüm rozet seviyeleri (100 – 600 – 1000 – 1700) tamamlandı! 🏆";
+
+      BADGE_MILESTONES.forEach(m => {
+        const card = document.getElementById(`badge${m}`);
+        const label = document.getElementById(`badge${m}Label`);
+        if (state.points >= m) {
+          card.classList.add("unlocked");
+          label.textContent = "Açıldı ✓";
+        } else {
+          card.classList.remove("unlocked");
+          label.textContent = "Kilitli";
+        }
+      });
+    }
+
+    function triggerCelebration(message) {
+      showToast("🎉 " + message);
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      const colors = ["#E88714", "#348B74", "#FEC7A8", "#2563EB", "#16A34A"];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        w: 8 + Math.random() * 6,
+        h: 5 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.5 + Math.random() * 3.5,
+        vx: -1.5 + Math.random() * 3,
+        rot: Math.random() * Math.PI
+      }));
+
+      let frames = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.08;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 110) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
